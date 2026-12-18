@@ -1,19 +1,25 @@
-function EducationItem({ 
+function EducationItem({
     id,
+    idx,
     awards,
-    onClick, 
-    handleSchoolChange, 
-    handleAchievementChange, 
+    onClick,
+    handleSchoolChange,
+    handleAchievementChange,
     handleStartDateChange,
-    handleEndDateChange, 
+    handleEndDateChange,
     handleAwardChange,
-    handleDeleteItem 
+    handleDeleteItem,
+    handleDeleteExperience
 }) {
-    
+
 
     return (
         <div className="educationItem" id={id} key={id}>
-            <button onClick={handleDeleteItem}>Delete</button>
+            <div className="educationItem--header">
+                <h2 className="educationItem--label">{`Education #${idx + 1}`}</h2>
+                <button className={"btn-delete"} onClick={handleDeleteItem}>Delete</button>
+            </div>
+            
             <label htmlFor={`schoolName-${id}`}>
                 School Name: {" "}
                 <input onChange={handleSchoolChange} type="text" name={`schoolName-${id}`} id={`schoolName-${id}`} />
@@ -25,11 +31,11 @@ function EducationItem({
 
             <div className="date-picker">
                 <label htmlFor={`startDate-${id}`}>
-                    Start Date: {" "}
+                    Start Date:{"    "}    
                     <input onChange={handleStartDateChange} type="date" name={`startDate-${id}`} id={`startDate-${id}`} />
                 </label>
                 <label htmlFor={`endDate-${id}`}>
-                    End Date: {" "}
+                    End Date:{"    "}      
                     <input onChange={handleEndDateChange} type="date" name={`endDate-${id}`} id={`endDate-${id}`} />
                 </label>
 
@@ -43,10 +49,13 @@ function EducationItem({
 
                 {
                     awards && awards.map((award, idx) => (
-                        <label key={award.id}>
-                            {`Award ${idx + 1}: `}
-                            <input onChange={handleAwardChange} type="text" name={`award-${award.id}`} id={`${award.id}`} />
-                        </label>
+                        <div className="award-item" key={award.id}>
+                            <label>
+                                {`Award ${idx + 1}: `}
+                                <input onChange={handleAwardChange} type="text" name={`award-${award.id}`} id={`${award.id}`} />
+                            </label>
+                            <button onClick={handleDeleteExperience} className="btn-delete">Delete</button>
+                        </div>
                     ))
                 }
 
@@ -55,7 +64,7 @@ function EducationItem({
     );
 }
 
-function EducationComponent({ onClick, educationItems, onAddAwardClick, handleSchoolChange, handleAchievementChange, handleStartDateChange, handleEndDateChange, handleAwardChange, handleDeleteItem }) {
+function EducationComponent({ onClick, educationItems, onAddAwardClick, handleSchoolChange, handleAchievementChange, handleStartDateChange, handleEndDateChange, handleAwardChange, handleDeleteItem, handleDeleteExperience }) {
 
     return (
         <div className="education-controls">
@@ -64,11 +73,12 @@ function EducationComponent({ onClick, educationItems, onAddAwardClick, handleSc
                 <button onClick={onClick}>Add Item</button>
             </div>
 
-            {educationItems.map(educationItem => 
-                <EducationItem 
-                    id={educationItem.id} 
-                    key={educationItem.id} 
-                    onClick={onAddAwardClick} 
+            {educationItems.map((educationItem, idx) =>
+                <EducationItem
+                    id={educationItem.id}
+                    idx={idx}
+                    key={educationItem.id}
+                    onClick={onAddAwardClick}
                     awards={educationItem.awards}
                     handleSchoolChange={handleSchoolChange}
                     handleAchievementChange={handleAchievementChange}
@@ -76,6 +86,7 @@ function EducationComponent({ onClick, educationItems, onAddAwardClick, handleSc
                     handleEndDateChange={handleEndDateChange}
                     handleAwardChange={handleAwardChange}
                     handleDeleteItem={handleDeleteItem}
+                    handleDeleteExperience={handleDeleteExperience}
                 />
             )}
 
