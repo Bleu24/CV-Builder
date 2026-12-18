@@ -1,3 +1,5 @@
+import { format } from "date-fns";
+
 function save(info, sections) {
 
     try {
@@ -20,16 +22,32 @@ function load(type) {
 
     if (type === "info") {
         const savedInfo = localStorage.getItem("personalInfo") || false;
-        const parsedInfo = JSON.parse(savedInfo);
 
+        if (!savedInfo) return false;
+
+        const parsedInfo = JSON.parse(savedInfo);
         return parsedInfo;
     } else if (type === "sections") {
         const savedSections = localStorage.getItem("personalExperiences") || false;
+
+        if (!savedSections) return false;
+
         const parsedSections = JSON.parse(savedSections);
 
         return parsedSections;
+
     } else return false;
 
 }
 
-export { save, load }; 
+function formatDate(date) {
+
+    if (!date) return false;
+
+    const [year, month, day] = date.split("-");
+
+    return format(new Date(year, month - 1, day), "LLL dd, y");
+
+}
+
+export { save, load, formatDate }; 
