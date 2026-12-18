@@ -13,10 +13,26 @@ form {
     flex-direction: column;
 }
 
-.education-controls div,
-.professional-controls div {
+.info-controls label {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+}
+
+.education-controls,
+.professional-controls {
     display: flex;
     flex-direction: column;
+    gap: 1rem;
+}
+
+.education-controls div,
+.professional-controls div, .info-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem;
 }
 
 .education-controls div:nth-child(1),
@@ -27,18 +43,54 @@ form {
     flex-direction: row;
 }
 
-.education-controls div:nth-child(1),
+/* .education-controls div:nth-child(1),
 .professional-controls div:nth-child(1) {
-    margin-top: 1rem;  
-}
+    margin: 1rem 0 1rem 0;
+} */
 
 .education-controls div.date-picker,
-.professional-controls div.date-picker  {
+.professional-controls div.date-picker {
     gap: 1rem
 }
 
 .education-controls .awards__header,
-.professional-controls .awards__header {
+.professional-controls .accomplishments__header {
     display: flex;
     flex-direction: row;
+}
+
+div.award-item,
+div.accomplishment-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.educationItem>.btn-delete,
+.professionalItem>.btn-delete {
+}
+
+.educationItem label,
+.professionalItem label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+div.educationItem--header, div.date-picker, div.awards, div.awards__header,
+div.professionalItem--header, div.address, div.accomplishments, div.accomplishments__header  {
+    padding: 0;
+}
+
+div.educationItem,
+div.professionalItem {
+    border: 1px solid black;
+    border-radius: 1rem;
+}
+
+div.awards, div.accomplishments {
+    gap: 0;
 }
