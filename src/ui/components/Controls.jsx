@@ -31,7 +31,7 @@ export default function Controls({
     handleAccomplishmentChange 
   } = professionalProps;
 
-  const { handleStartDateChange, handleEndDateChange, handleDeleteItem } = genericProps;
+  const { handleStartDateChange, handleEndDateChange, handleDeleteItem, handleDeleteExperience } = genericProps;
 
 
   return (
@@ -55,6 +55,7 @@ export default function Controls({
           handleEndDateChange={handleEndDateChange}
           handleAwardChange={handleAwardChange}
           handleDeleteItem={handleDeleteItem}
+          handleDeleteExperience={handleDeleteExperience}
         />
 
         <ProfessionalComponent 
@@ -68,6 +69,7 @@ export default function Controls({
           handleAddAccomplishments={handleAddAccomplishments}
           handleAccomplishmentChange={handleAccomplishmentChange}
           handleDeleteItem={handleDeleteItem}
+          handleDeleteExperience={handleDeleteExperience}
         />
       </form>
     </div>
