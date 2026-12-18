@@ -237,6 +237,7 @@ function App() {
     })
 
     setSections(nextSections);
+    save(info, nextSections)
   }
 
   const handleProfAddressChange = (e) => {
@@ -330,6 +331,7 @@ function App() {
   }
 
   const handleDeleteItem = (e) => {
+    e.preventDefault();
     const parentDiv = e.target.closest(".educationItem") || e.target.closest(".professionalItem");
     const nextSections = sections.map(section => {
       if (section.category === "Education") {
@@ -342,6 +344,42 @@ function App() {
 
         return { ...section, orgs: [...nextOrgs] };
       }
+    });
+
+    setSections(nextSections);
+    save(info, nextSections);
+  }
+
+  const handleDeleteExperience = (e) => {
+    e.preventDefault();
+    
+    const parentDiv = e.target.closest(".educationItem") || e.target.closest(".professionalItem");
+    const target = e.target.closest(".award-item")?.querySelector("input") || e.target.closest(".accomplishment-item")?.querySelector("input");
+
+    if (!target) return;
+    
+    const nextSections = sections.map(section => {
+      if (section.category === "Education") {
+        const nextSchools = section.schools.map(school => {
+          if (school.id === parentDiv.id) {
+            const nextAwards = school.awards.filter(award => award.id !== target.id);
+
+            return { ...school, awards: [...nextAwards] };
+          } else return school;
+        });
+
+        return { ...section, schools: [...nextSchools] };
+      } else if (section.category === "Professional Experience") {
+        const nextOrgs = section.orgs.map(org => {
+          if (org.id === parentDiv.id) {
+            const nextAccomplishments = org.accomplishments.filter(accomplishment => accomplishment.id !== target.id);
+
+            return { ...org, accomplishments: [...nextAccomplishments] };
+          } else return org;
+        });
+
+        return { ...section, orgs: [...nextOrgs] };
+      } else return section;
     });
 
     setSections(nextSections);
@@ -375,7 +413,8 @@ function App() {
         {{
           handleStartDateChange,
           handleEndDateChange,
-          handleDeleteItem
+          handleDeleteItem,
+          handleDeleteExperience
         }}
       />
       <Page info={info} sections={sections} />
