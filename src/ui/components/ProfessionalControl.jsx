@@ -1,5 +1,6 @@
 function ProfessionalItem({
 	id,
+	idx,
 	accomplishments,
 	handleOrgChange,
 	handleStartDateChange,
@@ -8,12 +9,16 @@ function ProfessionalItem({
 	handleRoleChange,
 	handleAddAccomplishments,
 	handleAccomplishmentChange,
-	handleDeleteItem
+	handleDeleteItem,
+	handleDeleteExperience
 }) {
 
 	return (
 		<div key={id} className="professionalItem" id={id}>
-			<button onClick={handleDeleteItem}>Delete</button>
+			<div className="professionalItem--header">
+				<h2 className="educationItem--label">{`Professional Experience #${idx + 1}`}</h2>
+				<button onClick={handleDeleteItem}>Delete</button>
+			</div>
 			<label htmlFor={`organizationName-${id}`}>
 				Organization Name: {" "}
 				<input
@@ -60,15 +65,18 @@ function ProfessionalItem({
 
 				{
 					accomplishments && accomplishments.map((accomplishment, index) => (
-						<label key={accomplishment.id}>
-							{`Accomplishment ${index + 1}: `}
-							<input
-								onChange={handleAccomplishmentChange}
-								type="text"
-								name={`accomplishment-${accomplishment.id}`}
-								id={accomplishment.id}
-							/>
-						</label>
+						<div key={accomplishment.id} className="accomplishment-item">
+							<label key={accomplishment.id}>
+								{`Accomplishment ${index + 1}: `}
+								<input
+									onChange={handleAccomplishmentChange}
+									type="text"
+									name={`accomplishment-${accomplishment.id}`}
+									id={accomplishment.id}
+								/>
+							</label>
+							<button onClick={handleDeleteExperience} className="btn-delete">Delete</button>
+						</div>
 					))
 				}
 			</div>
@@ -76,17 +84,18 @@ function ProfessionalItem({
 	);
 }
 
-function ProfessionalComponent({ 
-	onClick, 
-	professionalItems, 
-	handleOrgChange, 
-	handleStartDateChange, 
-	handleEndDateChange, 
-	handleProfAddressChange, 
-	handleRoleChange, 
-	handleAddAccomplishments, 
+function ProfessionalComponent({
+	onClick,
+	professionalItems,
+	handleOrgChange,
+	handleStartDateChange,
+	handleEndDateChange,
+	handleProfAddressChange,
+	handleRoleChange,
+	handleAddAccomplishments,
 	handleAccomplishmentChange,
-	handleDeleteItem 
+	handleDeleteItem,
+	handleDeleteExperience
 }) {
 
 	return (
@@ -96,9 +105,10 @@ function ProfessionalComponent({
 				<button onClick={onClick}>Add Item</button>
 			</div>
 
-			{professionalItems.map(professionalItem => (
+			{professionalItems.map((professionalItem, idx) => (
 				<ProfessionalItem
 					id={professionalItem.id}
+					idx={idx}
 					accomplishments={professionalItem.accomplishments}
 					key={professionalItem.id}
 					handleOrgChange={handleOrgChange}
@@ -109,6 +119,7 @@ function ProfessionalComponent({
 					handleAddAccomplishments={handleAddAccomplishments}
 					handleAccomplishmentChange={handleAccomplishmentChange}
 					handleDeleteItem={handleDeleteItem}
+					handleDeleteExperience={handleDeleteExperience}
 				/>
 			))}
 		</div>
