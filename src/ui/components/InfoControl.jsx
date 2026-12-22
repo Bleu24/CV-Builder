@@ -1,6 +1,7 @@
 function InfoComponent({handleFullNameChange, handleDegreeChange, handleAddressChange, handleEmailChange}) {
     return (
         <div className="info-controls">
+            <h2>Basic Information</h2>
             <label>
                 Full name:{" "}
                 <input
