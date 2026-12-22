@@ -68,7 +68,7 @@ function EducationComponent({ onClick, educationItems, onAddAwardClick, handleSc
 
     return (
         <div className="education-controls">
-            <div>
+            <div className="education-controls__header">
                 <h2>Education</h2>
                 <button onClick={onClick}>Add Item</button>
             </div>
