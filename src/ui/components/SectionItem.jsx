@@ -1,6 +1,9 @@
-import { formatDate } from "../../utils";
+import { formatDate, validateDate } from "../../utils";
 
 export default function SectionItem({ educationalAchievement = null, role = null, address, category, orgName, date = { startDate: "", endDate: "" }, accomplishments }) {
+
+  validateDate(date);
+  
   return (
     <div className="section-item">
       <div className="org-info">
