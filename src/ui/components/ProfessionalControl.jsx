@@ -100,7 +100,7 @@ function ProfessionalComponent({
 
 	return (
 		<div className="professional-controls">
-			<div>
+			<div className="professional-controls__header">
 				<h2>Professional Experience</h2>
 				<button onClick={onClick}>Add Item</button>
 			</div>
