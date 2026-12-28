@@ -1,15 +1,15 @@
 ---
 id: "date-validation-2026-12-19"
-status: "in-progress"
+status: "done"
 priority: "medium"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-19T05:46:17.287Z"
-modified: "2026-12-20T03:38:28.196Z"
-completedAt: null
+modified: "2026-12-25T11:44:44.495Z"
+completedAt: "2026-12-25T11:44:44.495Z"
 labels: []
-order: "a1"
+order: "Zw"
 ---
 # Date validation
 
