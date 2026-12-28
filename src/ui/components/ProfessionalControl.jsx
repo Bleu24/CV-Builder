@@ -1,3 +1,5 @@
+import { Trash, Plus } from "lucide-react";
+
 function ProfessionalItem({
 	id,
 	idx,
@@ -14,14 +16,15 @@ function ProfessionalItem({
 }) {
 
 	return (
-		<div key={id} className="professionalItem" id={id}>
+		<div key={id} className="professionalItem raised" id={id}>
 			<div className="professionalItem--header">
 				<h2 className="educationItem--label">{`Professional Experience #${idx + 1}`}</h2>
-				<button onClick={handleDeleteItem}>Delete</button>
+				<button className="btn-delete raised" onClick={handleDeleteItem}>{<Trash />}</button>
 			</div>
 			<label htmlFor={`organizationName-${id}`}>
 				Organization Name: {" "}
 				<input
+					className="inset"
 					type="text"
 					name={`organizationName-${id}`}
 					id={`organizationName-${id}`}
@@ -31,36 +34,36 @@ function ProfessionalItem({
 
 			<div className="address">
 				<label htmlFor="city">
-					City: <input onChange={handleProfAddressChange} type="text" name="city" />
+					City: <input className="inset" onChange={handleProfAddressChange} type="text" name="city" />
 				</label>
 				<label htmlFor="state">
-					State: <input onChange={handleProfAddressChange} type="text" name="state" />
+					State: <input className="inset" onChange={handleProfAddressChange} type="text" name="state" />
 				</label>
 				<label htmlFor="country">
 					Country: {" "}
-					<input onChange={handleProfAddressChange} type="text" name="country" />
+					<input className="inset" onChange={handleProfAddressChange} type="text" name="country" />
 				</label>
 			</div>
 
 			<div className="date-picker">
 				<label htmlFor={`startDate-${id}`}>
 					Start Date: {" "}
-					<input onChange={handleStartDateChange} type="date" name={`startDate-${id}`} id={`startDate-${id}`} />
+					<input className="inset" onChange={handleStartDateChange} type="date" name={`startDate-${id}`} id={`startDate-${id}`} />
 				</label>
 				<label htmlFor={`endDate-${id}`}>
 					End Date: {" "}
-					<input onChange={handleEndDateChange} type="date" name={`endDate-${id}`} id={`endDate-${id}`} />
+					<input className="inset" onChange={handleEndDateChange} type="date" name={`endDate-${id}`} id={`endDate-${id}`} />
 				</label>
 			</div>
 
 			<label htmlFor={`role-${id}`}>
-				Role: <input onChange={handleRoleChange} type="text" name={`role-${id}`} id={`role-${id}`} />
+				Role: <input className="inset" onChange={handleRoleChange} type="text" name={`role-${id}`} id={`role-${id}`} />
 			</label>
 
 			<div className="accomplishments">
-				<div className="accomplishments__header">
+				<div className="accomplishments__header raised">
 					<h3 className="accomplishments__heading">Accomplishments</h3>
-					<button onClick={handleAddAccomplishments}>Add Accomplishment</button>
+					<button className="btn-add raised" onClick={handleAddAccomplishments}>{<Plus />}</button>
 				</div>
 
 				{
@@ -69,13 +72,14 @@ function ProfessionalItem({
 							<label key={accomplishment.id}>
 								{`Accomplishment ${index + 1}: `}
 								<input
+									className="inset"
 									onChange={handleAccomplishmentChange}
 									type="text"
 									name={`accomplishment-${accomplishment.id}`}
 									id={accomplishment.id}
 								/>
 							</label>
-							<button onClick={handleDeleteExperience} className="btn-delete">Delete</button>
+							<button onClick={handleDeleteExperience} className="btn-delete raised">{<Trash />}</button>
 						</div>
 					))
 				}
@@ -100,9 +104,9 @@ function ProfessionalComponent({
 
 	return (
 		<div className="professional-controls">
-			<div className="professional-controls__header">
+			<div className="professional-controls__header raised">
 				<h2>Professional Experience</h2>
-				<button onClick={onClick}>Add Item</button>
+				<button className="btn-add raised" onClick={onClick}>{<Plus />}</button>
 			</div>
 
 			{professionalItems.map((professionalItem, idx) => (
