@@ -5,16 +5,19 @@
 form {
     min-height: 100%;
     display: flex;
-    max-width: 600px;
+    max-width: 500px;
     overflow-x: auto;
     justify-content: space-between;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
+    gap: 1rem;
 }
 
-.info-controls {
+div.info-controls {
     display: flex;
     flex-direction: column;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
 }
 
 .info-controls label {
@@ -35,28 +38,39 @@ div.education-controls,
 div.professional-controls {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 2rem;
     max-height: 700px;
     overflow-y: auto;
     scrollbar-width: thin;
     scroll-snap-type: y mandatory;
+    padding: 0.75rem 1rem;
 }
 
-.education-controls div,
-.professional-controls div,
-.info-controls {
+div.infoItem,
+div.educationItem,
+div.professionalItem {
+    border-radius: 1rem;
+    scroll-snap-align: center;
+    padding: 1.5rem 1rem;
+    max-height: 700px;
+    gap: 1rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.5rem;
+    max-width: 458px;
 }
 
+.info-controls__header,
 .education-controls__header,
 .professional-controls__header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
     position: sticky;
     z-index: 2;
     top: 0;
+    background-color: var(--light-base-bg);
+    border-radius: 1rem;   
+    max-width: 458px;
 }
 
 .education-controls div:nth-child(1),
@@ -74,13 +88,24 @@ div.professional-controls {
 
 .education-controls div.date-picker,
 .professional-controls div.date-picker {
-    gap: 1rem
+    gap: 1rem;
 }
 
 .education-controls .awards__header,
 .professional-controls .accomplishments__header {
     display: flex;
     flex-direction: row;
+    margin: 1rem 0;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0.35rem;
+    padding: 8px;
+    border-radius: 1rem;
+    z-index: 1;
+    max-width: 100%;
+    margin-left: 10px;
+    background-color: var(--light-base-bg);
 }
 
 div.award-item,
@@ -103,6 +128,12 @@ div.accomplishment-item {
     gap: 1rem;
 }
 
+div.address {
+    display: flex;
+    flex-direction: column;
+    gap:1rem;
+}
+
 div.educationItem--header,
 div.date-picker,
 div.awards,
@@ -114,14 +145,33 @@ div.accomplishments__header {
     padding: 0;
 }
 
-div.educationItem,
-div.professionalItem {
-    border: 1px solid black;
-    border-radius: 1rem;
-    scroll-snap-align: center;
+.educationItem--header, 
+.professionalItem--header {
+    display: flex;
+    justify-content: space-between;
 }
 
 div.awards,
 div.accomplishments {
     gap: 0;
+    max-height: 210px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-right: 12px;
+   
+}
+
+button {
+    padding: 0.1rem 0.5rem;
+    border: 0;
+    border-radius: 9px;
+    min-height: 2rem;
+}
+
+input {
+    border-radius: 999px;
+    border: 0;
+    background-color: var(--light-base-bg);
+    min-height: 2rem;
+    padding: 0 5px;
 }
