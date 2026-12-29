@@ -72,6 +72,8 @@ export default function Controls({
           handleDeleteExperience={handleDeleteExperience}
         />
       </form>
+      <i className='note'>Shift + Scroll to scroll Horizontally</i>
     </div>
+    
   );
 }
