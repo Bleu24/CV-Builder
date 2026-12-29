@@ -1,6 +1,7 @@
-import "./App.css";
+
 import Controls from "./ui/components/Controls";
 import Page from "./ui/components/Page";
+import "./App.css";
 import { School } from "./classes/School";
 import { useState } from "react";
 import { Organization } from "./classes/Organization";
