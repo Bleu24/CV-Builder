@@ -1,5 +1,7 @@
 .controls {
-    min-height: 700px;
+    height: 700px;
+    display: grid;
+    grid-template-rows: min-content 1fr min-content;
 }
 
 form {
@@ -43,6 +45,7 @@ div.professional-controls {
     overflow-y: auto;
     scrollbar-width: thin;
     scroll-snap-type: y mandatory;
+    scroll-padding-top: 5rem;
     padding: 0.75rem 1rem;
 }
 
@@ -50,7 +53,7 @@ div.infoItem,
 div.educationItem,
 div.professionalItem {
     border-radius: 1rem;
-    scroll-snap-align: center;
+    scroll-snap-align: start;
     padding: 1.5rem 1rem;
     max-height: 700px;
     gap: 1rem;
@@ -95,7 +98,7 @@ div.professionalItem {
 .professional-controls .accomplishments__header {
     display: flex;
     flex-direction: row;
-    margin: 1rem 0;
+    margin: 0.5rem 0;
     justify-content: space-between;
     align-items: center;
     position: sticky;
@@ -166,6 +169,7 @@ button {
     border: 0;
     border-radius: 9px;
     min-height: 2rem;
+    background-color: var(--light-base-bg);
 }
 
 input {
