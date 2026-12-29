@@ -5,7 +5,7 @@ import SectionItem from "./SectionItem";
  
 export default function Page({info, sections}) {
   return (
-    <div className="cv">
+    <div className="cv raised">
       <Header user={info} />
       {sections.map((section) => {
         return (
@@ -27,7 +27,7 @@ export default function Page({info, sections}) {
                 })
               ) : (
                 <p>
-                  <i>No Education</i>
+                  <i className="no-info">No Education</i>
                 </p>
               )
             ) : section.orgs && section.orgs.length > 0 ? (
@@ -46,7 +46,7 @@ export default function Page({info, sections}) {
               })
             ) : (
               <p>
-                <i>No Work Experience</i>
+                <i className="no-info">No Work Experience</i>
               </p>
             )}
           </Section>
