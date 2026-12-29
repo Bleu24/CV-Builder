@@ -1,7 +1,7 @@
 .cv {
     min-width: 600px;
     min-height: 700px;
-    border: 1px solid black;
+    border-radius: 1rem;
     padding: 1.5rem;
 }
 
@@ -31,6 +31,7 @@
 .org-info--left {
     display: flex;
     gap: 0.5rem;
+    max-width: 300px;
 }
 
 .section-item {
@@ -40,4 +41,25 @@
 .no-info {
     font-style: italic;
     color: gray
+}
+
+.header__name {
+    font-size: 2rem;
+}
+
+.header__degree {
+    font-size: 1rem;
+}
+
+.header__subinfo {
+    font-size: 0.85rem;
+}
+
+.note {
+    color: var(--light-accent);
+}
+
+li {
+    max-width: 530px;
+    overflow-wrap: break-word;
 }
