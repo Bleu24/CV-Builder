@@ -56,11 +56,12 @@ function validateDate({ startDate, endDate }) {
 
     switch (result) {
         case -1: 
-            return;
-        case 1:
+            break;
+        case 1: {
             const dateErr = new Error("Impossible start and end dates!");
             console.error(dateErr);
             break;
+        }
         case 0: 
             console.warn("Although this is valid, putting a 0-day job is pointless");
             break;
