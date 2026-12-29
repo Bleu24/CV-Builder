@@ -12,10 +12,19 @@
 
 }
 
-*, h1 {
+@font-face {
+    font-family: "NationalPark";
+    src: url('./assets/fonts/NationalPark-VariableFont_wght.woff2') format('woff2'),
+        url('./assets/fonts/NationalPark-VariableFont_wght.woff') format('woff');
+    font-display: swap;
+}
+
+*,
+h1 {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "NationalPark";
 }
 
 #root {
@@ -27,7 +36,7 @@
 }
 
 .raised {
-    box-shadow: 
+    box-shadow:
         -0.2rem -0.2rem 0.4rem var(--light-shadow),
         0.2rem 0.2rem 0.4rem var(--dark-shadow);
 }
@@ -38,7 +47,7 @@
 }
 
 .raised button:active {
-    box-shadow: 
+    box-shadow:
         inset 0.1rem 0.1rem 0.1rem var(--dark-shadow),
         inset -0.1rem -0.1rem 0.2rem var(--light-shadow);
 }
@@ -54,7 +63,7 @@
 }
 
 .inset {
-    box-shadow: 
+    box-shadow:
         inset 0.1rem 0.1rem 0.1rem var(--dark-shadow),
         inset -0.1rem -0.1rem 0.2rem var(--light-shadow);
 }
