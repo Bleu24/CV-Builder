@@ -1,0 +1,39 @@
+@media (max-width: 1249px) and (min-width: 1024px) {
+
+    #root {
+        padding: 1rem;
+        justify-content: center;
+    }
+
+    * {
+        font-size: 0.9rem;
+    }
+
+    .education-controls div.date-picker,
+    .professional-controls div.date-picker {
+        flex-direction: column;
+    }
+
+    .cv {
+        min-width: 550px;
+    }
+
+    form {
+        max-width: max(370px, 60%);
+    }
+
+    .lucide {
+        width: 16px;
+    }
+
+    .controls {
+        justify-items: center;
+    }
+
+    div.educationItem, div.professionalItem {
+        padding: 0.85rem;
+        gap: 0.35rem;
+        max-height: 500px;
+    }
+
+}
